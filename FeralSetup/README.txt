@@ -1,6 +1,10 @@
-FERAL SETUP 3.9.2 — FIXED NUMBERS VERSION
+FERAL SETUP 3.9.3 — FIXED QE VERSION
 
-This package contains only the Numbers key map. No in-game layout switch.
+This package contains only the QE key map. No in-game layout switch.
+Cat Q = Claw, E = Rake; Shift+Q = Bite, Shift+E = Rip.
+Bear Q = Maul, E = Swipe; Shift+Q = Primal Bite, Shift+E = Lacerate.
+1/2 keep the form controls; 3 = PvP trinket (equipped slot 13), 4 = Faerie Fire.
+Shift+4 targets focus. T/X stay Roots/Hibernate; Alt/Cmd+X still uses the trinket.
 Replacing the addon files does not change saved bars or bindings by itself.
 Install only one FeralSetup folder at a time.
 
@@ -47,7 +51,7 @@ is claimed. A valid target outside range stays the chosen target, not fallback.
 
 STEALTH FALLBACKS
 R: Shred until Ravage learned, then stealthed Ravage / normal Shred.
-Q: Dash until Pounce learned, then stealthed Pounce / normal Dash.
+1: Dash until Pounce learned, then stealthed Pounce / normal Dash.
 Dash must itself be learned. Alt+Q always selects Cat Dash.
 /fs update refreshes learned-opener choices after training.
 Native attack spell ranks still need manual replacement after training.
@@ -63,7 +67,7 @@ COMMANDS (both /fs and /feralsetup accepted)
 /fs undo               Restore pre-setup snapshot; then /reload.
 /fs status             Package edition, pages, targeting settings and spell checks.
 /fs items              Actual contents of preserved consumable/mount slots (read-only).
-/fs guide [on|off]     Current/next area or private reminder toggle, Alliance 15-30.
+/fs guide [on|off]     Route within +/-5 levels, [YOU ARE HERE] marker; Alliance 15-40.
 
 Resource and Shift+W macros recover through their visible bar slots. Legacy
 direct macro bindings on managed keys are also captured when making backups.

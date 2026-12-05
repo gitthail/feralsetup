@@ -28,7 +28,7 @@ end
 for f in (ADDON/'FeralSetup.toc').read_text().splitlines():
  if f.endswith('.lua'): lua.execute((ADDON/f).read_text())
 g=lua.globals();A=g.FeralSetup;layout=g.FeralSetupLayout
-assert layout.edition in ('Numbers','QE') and layout.bindingProfiles is None
+assert layout.edition=='QE' and layout.bindingProfiles is None
 qe=layout.edition=='QE'
 for k,v in [('N','MULTIACTIONBAR2BUTTON12'),('`','MULTIACTIONBAR1BUTTON9'),('SECTION','MULTIACTIONBAR1BUTTON9'),('ALT-F','OLD'),('META-R','MULTIACTIONBAR1BUTTON9'),('ALT-R','MULTIACTIONBAR1BUTTON9'),('SHIFT-META-R','MULTIACTIONBAR1BUTTON9'),('SHIFT-Q','OLD'),('F12','UNRELATED'),('Z','ACTIONBUTTON9'),('SHIFT-R','MULTIACTIONBAR1BUTTON9')]:g.bindings[k]=v
 setup=g.findUp(g.findUp(g.findUp(g.SlashCmdList.FERALSETUP,'applySetup'),'installBindings'),'setupBindings')
@@ -166,7 +166,7 @@ for name in friendly:
  assert run(name,mods=['ctrl'])[0]==([] if name in heals else [(name if name!='Poison Cleanse' else 'Cure Poison','player')])
  assert '@mouseover' in macros[name]
  assert run(name,mods=['shift'])[0]==[]
-assert [layout.main.cat[i].name for i in range(1,5)]==['Claw','Ferocious Bite','Rake','Rip']
+assert [layout.main.cat[i].name for i in range(1,5)]==(['Claw','Rake','Ferocious Bite','Rip'] if qe else ['Claw','Ferocious Bite','Rake','Rip'])
 assert layout.main.human[7].name=='Roots' and layout.main.human[8].name=='Hibernate'
 assert layout.fixed.support[7].name=='Roots' and layout.fixed.support[8].name=='Hibernate'
 assert layout.bindings['T']=='MULTIACTIONBAR1BUTTON7' and layout.bindings['X']=='MULTIACTIONBAR1BUTTON8'
@@ -214,11 +214,11 @@ for name in ['Bash','Cat Charge','Bear Charge','Growl','Roots','Hibernate']:
  assert out[-1][1]=='focus',name
 print('PASS: native mouseover disabled, explicit self/focus routing, and freed Ctrl bindings. Client casting and form-validation behaviour is not simulated.')
 
-# The installed package has one fixed map; all first-four slots are direct/bleed.
+# The installed package has one fixed map; QE places both finishers on Shift.
 attack_keys=['Q','E','SHIFT-Q','SHIFT-E'] if qe else ['1','2','3','4']
 control_keys=['1','2'] if qe else ['Q','E']
-for form,attacks in {'cat':['Claw','Ferocious Bite','Rake','Rip'],
-                     'bear':['Maul','Primal Bite','Swipe','Lacerate'],
+for form,attacks in {'cat':(['Claw','Rake','Ferocious Bite','Rip'] if qe else ['Claw','Ferocious Bite','Rake','Rip']),
+                     'bear':(['Maul','Swipe','Primal Bite','Lacerate'] if qe else ['Maul','Primal Bite','Swipe','Lacerate']),
                      'human':['Moonfire','Wrath','Starfire','Hurricane']}.items():
  for index,(key,name) in enumerate(zip(attack_keys,attacks),1):
   assert layout.bindings[key]=='ACTIONBUTTON'+str(index),(form,key)
@@ -232,7 +232,9 @@ assert layout.bindings['ALT-Q']=='ACTIONBUTTON7'
 assert layout.bindings['ALT-D']=='MULTIACTIONBAR2BUTTON1'
 assert layout.bindings['ALT-E']=='MULTIACTIONBAR2BUTTON2'
 assert layout.bindings['SHIFT-3'] is None
-if qe:assert layout.bindings['3'] is None
+if qe:
+ assert layout.bindings['3']=='MULTIACTIONBAR2BUTTON5'
+ assert layout.bindings['SHIFT-4']=='MULTIACTIONBAR1BUTTON9'
 else:assert g.bindings['SHIFT-1'] is None and g.bindings['SHIFT-2'] is None
 print('PASS: fixed '+layout.edition+' keys match physical page slots in every form.')
 

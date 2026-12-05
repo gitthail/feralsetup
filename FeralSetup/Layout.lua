@@ -1,4 +1,4 @@
--- Fixed Numbers package. One key map; native META bindings are Command on Mac.
+-- Fixed QE package. One key map; native META bindings are Command on Mac.
 FeralSetupLayout={
   ["main"]={
     ["human"]={
@@ -53,11 +53,11 @@ FeralSetupLayout={
         ["kind"]="spell"
       },
       {
-        ["name"]="Ferocious Bite",
+        ["name"]="Rake",
         ["kind"]="spell"
       },
       {
-        ["name"]="Rake",
+        ["name"]="Ferocious Bite",
         ["kind"]="spell"
       },
       {
@@ -101,11 +101,11 @@ FeralSetupLayout={
         ["kind"]="macro"
       },
       {
-        ["name"]="Primal Bite",
+        ["name"]="Swipe",
         ["kind"]="spell"
       },
       {
-        ["name"]="Swipe",
+        ["name"]="Primal Bite",
         ["kind"]="spell"
       },
       {
@@ -148,6 +148,7 @@ FeralSetupLayout={
   ["bindings"]={
     ["ALT-SHIFT-SPACE"]="MULTIACTIONBAR2BUTTON12",
     ["META-S"]="ACTIONBUTTON11",
+    ["SHIFT-1"]="ACTIONBUTTON7",
     ["SHIFT-Z"]="MULTIACTIONBAR1BUTTON9",
     ["META-X"]="MULTIACTIONBAR2BUTTON5",
     ["SHIFT-D"]="FERALSETUP_DAMAGE_METER",
@@ -164,52 +165,54 @@ FeralSetupLayout={
     ["META-4"]="MULTIACTIONBAR2BUTTON4",
     ["META-E"]="MULTIACTIONBAR2BUTTON2",
     ["SHIFT-T"]="MULTIACTIONBAR1BUTTON7",
-    ["SHIFT-Q"]="ACTIONBUTTON7",
+    ["SHIFT-Q"]="ACTIONBUTTON3",
     ["SPACE"]="JUMP",
     ["ALT-E"]="MULTIACTIONBAR2BUTTON2",
     ["META-Z"]="MULTIACTIONBAR2BUTTON6",
     ["MOUSEWHEELUP"]="MULTIACTIONBAR2BUTTON8",
     ["PAGEUP"]="CAMERAZOOMIN",
-    ["SHIFT-E"]="ACTIONBUTTON8",
+    ["SHIFT-E"]="ACTIONBUTTON4",
     ["META-R"]="ACTIONBUTTON9",
     ["ALT-Z"]="MULTIACTIONBAR2BUTTON6",
     ["-"]="MULTIACTIONBAR3BUTTON4",
     ["ALT-MOUSEWHEELDOWN"]="MULTIACTIONBAR2BUTTON9",
     ["5"]="MULTIACTIONBAR1BUTTON3",
     ["["]="MULTIACTIONBAR3BUTTON8",
-    ["1"]="ACTIONBUTTON1",
+    ["1"]="ACTIONBUTTON7",
     ["0"]="MULTIACTIONBAR3BUTTON3",
-    ["3"]="ACTIONBUTTON3",
-    ["2"]="ACTIONBUTTON2",
+    ["ALT-D"]="MULTIACTIONBAR2BUTTON1",
+    ["2"]="ACTIONBUTTON8",
+    ["3"]="MULTIACTIONBAR2BUTTON5",
     ["META-B"]="MULTIACTIONBAR2BUTTON7",
-    ["4"]="ACTIONBUTTON4",
+    ["4"]="MULTIACTIONBAR1BUTTON9",
+    ["SHIFT-4"]="MULTIACTIONBAR1BUTTON9",
     ["7"]="MULTIACTIONBAR1BUTTON11",
     ["6"]="ACTIONBUTTON6",
     ["9"]="MULTIACTIONBAR3BUTTON2",
     ["8"]="MULTIACTIONBAR3BUTTON1",
-    ["ALT-D"]="MULTIACTIONBAR2BUTTON1",
     ["SHIFT-W"]="MULTIACTIONBAR3BUTTON12",
-    ["="]="MULTIACTIONBAR3BUTTON5",
     ["PAGEDOWN"]="CAMERAZOOMOUT",
+    ["="]="MULTIACTIONBAR3BUTTON5",
     ["TAB"]="TARGETNEARESTENEMY",
     ["ALT-X"]="MULTIACTIONBAR2BUTTON5",
+    ["U"]="MULTIACTIONBAR1BUTTON10",
     ["A"]="STRAFELEFT",
     ["SHIFT-SPACE"]="MULTIACTIONBAR2BUTTON12",
     ["C"]="MULTIACTIONBAR1BUTTON4",
     ["B"]="ACTIONBUTTON10",
-    ["E"]="ACTIONBUTTON8",
+    ["E"]="ACTIONBUTTON2",
     ["D"]="STRAFERIGHT",
     ["G"]="MULTIACTIONBAR1BUTTON2",
     ["F"]="MULTIACTIONBAR1BUTTON1",
-    ["U"]="MULTIACTIONBAR1BUTTON10",
+    ["MOUSEWHEELDOWN"]="MULTIACTIONBAR2BUTTON9",
     ["H"]="MULTIACTIONBAR2BUTTON11",
     ["K"]="MULTIACTIONBAR1BUTTON12",
     ["J"]="ACTIONBUTTON12",
-    ["MOUSEWHEELDOWN"]="MULTIACTIONBAR2BUTTON9",
+    ["SHIFT-2"]="ACTIONBUTTON8",
     ["L"]="MULTIACTIONBAR3BUTTON11",
     ["O"]="MULTIACTIONBAR3BUTTON6",
     ["BUTTON3"]="MULTIACTIONBAR2BUTTON10",
-    ["Q"]="ACTIONBUTTON7",
+    ["Q"]="ACTIONBUTTON1",
     ["P"]="MULTIACTIONBAR3BUTTON7",
     ["S"]="MOVEBACKWARD",
     ["R"]="ACTIONBUTTON5",
@@ -223,10 +226,10 @@ FeralSetupLayout={
     ["Z"]="MULTIACTIONBAR1BUTTON9",
     ["]"]="MULTIACTIONBAR3BUTTON9",
     ["\\"]="MULTIACTIONBAR3BUTTON10",
-    ["ALT-Q"]="ACTIONBUTTON7",
-    ["SHIFT-X"]="MULTIACTIONBAR1BUTTON8"
+    ["SHIFT-X"]="MULTIACTIONBAR1BUTTON8",
+    ["ALT-Q"]="ACTIONBUTTON7"
   },
-  ["name"]="Numbers: 1/2 direct, 3/4 bleed; Q/E control",
+  ["name"]="Q/E builders; Shift+Q/E finishers; 1/2 control; 3 trinket; 4 Faerie Fire",
   ["fixed"]={
     ["selfbar"]={
       {
@@ -386,5 +389,5 @@ FeralSetupLayout={
       }
     }
   },
-  ["edition"]="Numbers"
+  ["edition"]="QE"
 }

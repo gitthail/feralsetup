@@ -2,8 +2,7 @@
 __pycache__/
 *.pyc
 *.zip
-!variants/A-numbers/FeralSetup.zip
-!variants/B-qe/FeralSetup.zip
+!FeralSetup.zip
 # Local planning documents and generated personal guides.
 FeralSetup_Design.org
 Feral_Druid_Setup_*.html

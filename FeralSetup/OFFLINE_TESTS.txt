@@ -1,7 +1,10 @@
-v3.9.2 — form installation applies and verifies resource bindings
+v3.9.3 QE — builders on Q/E, finishers on Shift, urgent utility on 3/4
 
-Lua 5.1 simulations cover both independent Numbers and QE packages:
+Lua 5.1 simulations cover the sole Q/E package on Mac and Windows:
 - Full setup, three form pages, ordinary binding reapply and snapshot restore.
+- Cat Q/E = Claw/Rake and Shift+Q/E = Bite/Rip; Bear Q/E = Maul/Swipe.
+- 3 activates the existing slot-13 trinket macro; 4 and Shift+4 use normal/focus
+  Faerie Fire. T/X and Alt/Cmd+X remain available across forms.
 - /fs form repairs missing and legacy direct resource keys in every form.
   The regression fails on the previously published 3.9.1 code.
 - Rejected or silently ignored bindings stop setup/form before bar changes

@@ -103,7 +103,7 @@ assert g.FeralSetupCharDB.profiles['1'].pages.cat[1]==73
 assert g.FeralSetupCharDB.profiles['1'].pages.bear[1]==97
 assert layout.bindingProfiles is None and layout.boundMacros is None
 assert not any(v.startswith('MACRO ') for v in layout.bindings.values())
-qe=layout.edition=='QE';assert qe or layout.edition=='Numbers'
+qe=layout.edition=='QE';assert qe
 start_writes=(g.actionWrites,g.macroWrites)
 
 def bindings():return dict(g.bindings.items())
@@ -124,7 +124,7 @@ mods=['ALT','META'] if platform=='mac' else ['ALT']
 for form in [0,3,1]:
  g.setForm(form);g.SlashCmdList.FERALSETUP('bindings')
  assert (g.actionWrites,g.macroWrites)==start_writes
- expected={3:['Claw','Ferocious Bite','Rake','Rip'],1:['Maul','Primal Bite','Swipe','Lacerate'],0:['Moonfire','Wrath','Starfire','Hurricane']}[form]
+ expected={3:(['Claw','Rake','Ferocious Bite','Rip'] if qe else ['Claw','Ferocious Bite','Rake','Rip']),1:(['Maul','Swipe','Primal Bite','Lacerate'] if qe else ['Maul','Primal Bite','Swipe','Lacerate']),0:['Moonfire','Wrath','Starfire','Hurricane']}[form]
  assert [action_name(form,k) for k in attack_keys]==expected
  assert [action_name(form,k) for k in control_keys]=={3:['Cat Q','Cat Charge'],1:['Bash','Bear Charge'],0:['Roots','Hibernate']}[form]
  assert action_name(form,'Z')=='Faerie Fire' and action_name(form,'SHIFT-Z')=='Faerie Fire'
@@ -137,7 +137,10 @@ for form in [0,3,1]:
   assert g.bindings[mod+'-S']=='ACTIONBUTTON11'
   for key in ['F','G','5','C','V','Y','8','9']:assert g.bindings[mod+'-'+key] is None
  assert g.bindings['F12']=='PERSONAL'
- if qe:assert g.bindings['3'] is None
+ if qe:
+  assert action_name(form,'3')=='PvP Trinket'
+  assert action_name(form,'4')=='Faerie Fire' and action_name(form,'SHIFT-4')=='Faerie Fire'
+  assert action_name(form,'T')=='Roots' and action_name(form,'X')=='Hibernate'
  else:assert g.bindings['SHIFT-1'] is None and g.bindings['SHIFT-2'] is None
 assert len(g.invalidKeys)==0
 if platform=='mac':
@@ -193,7 +196,7 @@ g.bindings['ALT-R']=None;g.bindings['SHIFT-W']=None
 lua.execute("table.remove(installed,FeralSetup.findMacro('Faerie Pull'));table.remove(installed,FeralSetup.findMacro('Form Resource'))")
 g.SlashCmdList.FERALSETUP('restore')
 assert bindings()==before and action_name(1,'SHIFT-W')=='Faerie Pull' and action_name(1,'ALT-R')=='Form Resource'
-assert [action_name(1,k) for k in attack_keys]==['Maul','Primal Bite','Swipe','Lacerate']
+assert [action_name(1,k) for k in attack_keys]==(['Maul','Swipe','Primal Bite','Lacerate'] if qe else ['Maul','Primal Bite','Swipe','Lacerate'])
 # Windows restoration of a Mac snapshot must never try to write Command bindings.
 if platform=='windows':
  saved.bindings['META-D']='MULTIACTIONBAR2BUTTON1';saved.bindings['SHIFT-META-SPACE']='MULTIACTIONBAR2BUTTON12'
