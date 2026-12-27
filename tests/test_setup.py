@@ -78,6 +78,8 @@ for i=1,12 do
 end
 setForm(0)
 ''')
+mage=sys.argv[3:]==['mage']
+if mage:lua.execute("function UnitClass() return 'Mage','MAGE' end")
 for f in (addon/'FeralSetup.toc').read_text().splitlines():
  if f.endswith('.lua'):lua.execute((addon/f).read_text())
 g=lua.globals();g.windows=platform=='windows';layout=g.FeralSetupLayout
@@ -86,7 +88,45 @@ for group in [layout.main,layout.fixed]:
  for _,rows in group.items():
   for _,row in rows.items():
    if row.kind=='spell':spells.add(row.name)
+if mage:
+ spells.remove('Ice Lance')
+ spells.update(['Fireball','Frost Armor'])
+ spells.remove('Ice Armor')
 g.spells=lua.table_from(sorted(spells))
+if mage:
+ run=g.SlashCmdList.FERALSETUP
+ lua.execute("bindings.MOUSEWHEELUP='CAMERAZOOMIN'; bindings['CTRL-Q']='CUSTOM'; actions[54]={kind='item',id=12345}; actions[65]={kind='item',id=789}")
+ g.combat=True
+ run('setup')
+ assert not g.actionWrites and not g.macroWrites
+ g.combat=False
+ run('setup')
+ assert len(g.installed)==8 and g.FeralSetupCharDB.profiles['1'].saved,list(g.messages.values())
+ assert not len(g.invalidKeys)
+ for key,cmd in layout.bindings.items():
+  if platform=='windows' and 'META-' in key:continue
+  assert g.bindings[key]==cmd,key
+ assert g.bindings.MOUSEWHEELUP=='CAMERAZOOMIN' and g.bindings['CTRL-Q']=='CUSTOM'
+ assert g.actions[54].id==12345 and g.actions[65].id==789
+ def action(i):
+  a=g.actions[i]
+  return g.spells[a.id] if a.kind=='spell' else g.installed[a.id].name
+ assert [action(i) for i in range(1,11)]==['Frostbolt','Fireball','Fire Blast','Cone of Cold','Blizzard','Arcane Explosion','Frost Nova','FS Counterspell','Evocation','FS Blink']
+ assert action(53)=='FS Trinket' and action(26)=='Frost Armor'
+ for i in (8,68):
+  body=g.installed[g.actions[i].id].body
+  assert '@focus' in body and '@mouseover' in body and 'nomod:shift' in body
+ assert g.bindings['SHIFT-2']==g.bindings['2'] and g.bindings['SHIFT-X']==g.bindings.X
+ g.spells[len(g.spells)+1]='Ice Lance'
+ g.spells[len(g.spells)+1]='Ice Armor'
+ run('setup')
+ assert action(2)=='Ice Lance' and action(26)=='Ice Armor' and len(g.installed)==8
+ run('undo')
+ assert g.actions[1] is None and g.bindings.Q is None and g.actions[54].id==12345
+ run('restore')
+ assert action(2)=='Ice Lance' and g.bindings.Q=='ACTIONBUTTON1'
+ print('Mage setup, training and recovery passed',platform)
+ sys.exit(0)
 # Use the key names, native form page and item mistakes observed in the game cache.
 lua.execute("FeralSetupCharDB={profiles={['1']={layout='B',pages={}}}}; actions[54]={kind='item',id=12345}")
 g.actions[34]=lua.table_from({'kind':'spell','id':list(g.spells.values()).index('Find Herbs')+1})

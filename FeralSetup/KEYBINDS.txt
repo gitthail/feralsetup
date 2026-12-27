@@ -1,5 +1,40 @@
-FERALSETUP 3.9.3 — FIXED QE VERSION, MAC + WINDOWS
+FERALSETUP 3.10.0 — FIXED QE VERSION, MAC + WINDOWS
 
+FROST MAGE QE
+Restart WoW, log into your Mage and run /fs setup out of combat on page 1.
+Repeat after training or changing talents. /fs undo restores your original bars
+and keys. Setup replaces eight same-name FS macros and sets explicit targeting.
+Unlearned native spells leave empty slots. Macros can appear before training.
+
+Q / E         Frostbolt / Ice Lance. Each uses Fireball until learned.
+Shift+Q / E   Fire Blast / Cone of Cold (hold Shift for both)
+R / Shift+R   Blizzard / Arcane Explosion
+1 or T        Frost Nova
+2 / X         Counterspell / Polymorph, hostile mouseover then target
+Shift+2 / X   Hold Shift for focus only on either key
+B / J         Blink / Ice Barrier
+Alt+1 / Alt+2 Ice Block / Cold Snap
+3 or Alt+X    PvP trinket in top slot (13)
+Alt+R         Evocation
+C / 8         Remove Lesser Curse / Arcane Intellect, friendly hover, target,
+              then self. Alt forces self.
+9             Ice Armor or Frost Armor
+Shift+Space   Set focus. Alt+Shift+Space clears it.
+Alt+Z / Alt+B Healing potion / Healthstone
+P / [ / ]     Bandage / food / drink
+L / backslash Mana potion / mount. Check preserved items with /fs items.
+Shift+D       Toggle damage meter. Cmd mirrors Alt on Mac.
+
+REVIEW AFTER PLAYING
+- Frost assumed. Try swapping E and Shift+Q if Fire Blast gets more use.
+- B puts Blink on the Prowl key. Try 1 for Blink if T alone covers Nova.
+- R favors ranged pulls. Swap with Shift+R if you mostly fight close up.
+- Blink and Ice Block interrupt your cast even when unavailable. Counterspell
+  interrupts with a valid hostile unit. Review this and mouseover priority in PvP.
+- Keep 3 for the trinket and Alt+R for mana, or revisit for PvE.
+- Review armor preference, mana gems, Slow Fall and conjuring later.
+
+DRUID QE
 This package contains one key map. There is no /fs a or /fs b switch.
 After replacing package files, restart WoW. In human form on page 1: /fs setup.
 Enter Cat: /fs form. Enter Bear: /fs form. Check the bars, then /fs save.
@@ -79,4 +114,4 @@ Item slots are yours to populate and are preserved by setup. Setup and /fs items
 report actual contents: empty slots, wrong action types and items/macros to verify.
 Windows installs Alt shortcuts. Mac installs the same Alt shortcuts plus Command;
 old Command conflicts such as Cmd+C = potion are removed.
-Mage and Rogue tables in Guide.html are proposals only, not installed layouts.
+Rogue remains a guide proposal.

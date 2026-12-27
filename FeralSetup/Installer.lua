@@ -5,7 +5,7 @@ function A.say(s) print('|cff6bd6c9FeralSetup:|r '..s) end
 function A.guard()
  if InCombatLockdown and InCombatLockdown() then A.say('Leave combat first. Nothing changed.');return false end
  local _,class=UnitClass('player')
- if class~='DRUID' then A.say('Use this on your Druid. Nothing changed.');return false end
+ if class~='DRUID' and class~='MAGE' then A.say('Use this on your Druid or Mage. Nothing changed.');return false end
  if GetCursorInfo and GetCursorInfo() then A.say('Put down the item/spell on your cursor first.');return false end
  return true
 end
@@ -42,6 +42,7 @@ end
 
 function A.config()
  local c={};for k,v in pairs(FeralSetupDefaults) do c[k]=v end
+ if FeralSetupLayout.mage then return c,{} end
  local ids={[768]='cat',[5487]='bear',[9634]='bear',[1066]='aquatic',[783]='travel'}
  local names={['Cat Form']='cat',['Bear Form']='bear',['Dire Bear Form']='bear',['Aquatic Form']='aquatic',['Travel Form']='travel'}
  local found={}

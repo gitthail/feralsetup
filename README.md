@@ -1,12 +1,16 @@
 # FeralSetup — Q/E
 
-Personal WoW Forever Druid controls, recovery snapshots and leveling advice. **Q/E is the only supported layout.** The former Numbers layout and separate variant packages have been removed.
+Personal WoW Forever Druid and Frost Mage controls, recovery snapshots and leveling advice. **Q/E is the only supported layout.** The former Numbers layout and separate variant packages have been removed.
 
 **[Download FeralSetup.zip](https://github.com/gitthail/feralsetup/raw/refs/heads/main/FeralSetup.zip)** · [Controls guide](docs/Guide.html) · [Leveling guide](docs/Leveling.html) · [Full key map](FeralSetup/KEYBINDS.txt)
 
 The ZIP extracts to one **FeralSetup** folder, ready for `Interface/AddOns`. It includes both offline HTML guides and supports Windows and Mac. The canonical source is `FeralSetup/`; there are no variant folders or in-game layout switches.
 
-## Q/E controls · v3.9.3
+## Frost Mage Q/E · v3.10.0
+
+Restart WoW and run `/fs setup` on your Mage out of combat on page 1. Repeat after training. Q/E use Frostbolt and Ice Lance with Fireball as the early fallback. Shift+Q/E use Fire Blast and Cone of Cold. See the [full map and decisions to review](FeralSetup/KEYBINDS.txt). The leveling route and form commands are Druid-only.
+
+## Druid Q/E controls
 
 | Key | Cat | Bear | Human |
 | --- | --- | --- | --- |

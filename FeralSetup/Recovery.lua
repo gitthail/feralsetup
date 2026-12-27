@@ -1,4 +1,4 @@
--- FeralSetup v3.9.3: setup, snapshots, restore. All changes require a slash command.
+-- FeralSetup v3.10.0: setup, snapshots, restore. All changes require a slash command.
 -- No automatic restoration on login, no combat handlers and no spell casting.
 local A=FeralSetup
 local unpack=unpack or table.unpack
@@ -55,6 +55,10 @@ local function supportedBindingKey(key)
 end
 local function managedBindingKeys()
  local reserved={}
+ if FeralSetupLayout.mage then
+  for key in pairs(FeralSetupLayout.bindings) do reserved[key]=true end
+  return reserved
+ end
  -- Clear old primary keys before applying this package's only key map.
  for _,key in ipairs({'1','2','3','4','Q','E','SHIFT-Q','SHIFT-E'}) do reserved[key]=true end
  for key in pairs(FeralSetupLayout.bindings) do reserved[key]=true end
@@ -210,7 +214,7 @@ local function setupBindings()
  end
  local reserved=managedBindingKeys()
  -- Unbind action paging and old zoom keys, including secondary bindings.
- for _,cmd in ipairs({'NEXTACTIONPAGE','PREVIOUSACTIONPAGE','CAMERAZOOMIN','CAMERAZOOMOUT'}) do
+ for _,cmd in ipairs(FeralSetupLayout.mage and {} or {'NEXTACTIONPAGE','PREVIOUSACTIONPAGE','CAMERAZOOMIN','CAMERAZOOMOUT'}) do
   for _,k in ipairs({GetBindingKey(cmd)}) do reserved[k]=true end
  end
  for k in pairs(reserved) do bind(k,nil) end
@@ -290,6 +294,7 @@ local function reportItems()
  end
 end
 local function currentForm()
+ if FeralSetupLayout.mage then return 'human' end
  local idx=GetShapeshiftForm and GetShapeshiftForm() or 0
  if idx==0 then return 'human' end
  local c,found=A.config()
@@ -337,7 +342,7 @@ local function pickupSpell(d,book)
  return GetCursorInfo()~=nil
 end
 local function put(slot,d,book,bodies)
- if d.kind=='keep' then return true end
+ if d.kind=='keep' or d.kind=='skip' then return true end
  if d.kind=='empty' then return clearSlot(slot) end
  ClearCursor()
  if d.kind=='macro' then
@@ -373,6 +378,7 @@ local function fill(rows,slots,book,bodies)
  local bad,missing={},{}
  for i,row in ipairs(rows) do
   local d=copy(row)
+  if d.fallback and not book[d.name] and book[d.fallback] then d.name=d.fallback end
   if d.kind=='spell' and not book[d.name] then
    missing[#missing+1]=d.name;d={kind='empty'}
   end
@@ -412,7 +418,8 @@ local function applySetup()
  reportItems()
  if success then
   savedSnapshot()
-  A.say('Installed v3.9.3 '..FeralSetupLayout.name..'. Faerie Fire: Shift+W or Z.')
+  if FeralSetupLayout.mage then A.say('Installed Frost Mage QE. E uses '..(book['Ice Lance'] and 'Ice Lance' or 'Fireball until Ice Lance')..'. Repeat /fs setup after training.');return end
+  A.say('Installed v3.10.0 '..FeralSetupLayout.name..'. Faerie Fire: Shift+W or Z.')
   A.say('Wheel UP into Cat, then /feralsetup form. Wheel DOWN into Bear, run it again.')
   A.say('Then /feralsetup save to save a recovery snapshot and reload.')
  else A.say('Some operations failed. Backup was preserved; see messages above. /feralsetup undo reverses layout changes.') end
@@ -468,7 +475,7 @@ local function applyBindings()
  if not A.guard() or not apiReady() then return end
  baseline()
  if not installBindings() then return end
- A.say('Applied '..FeralSetupLayout.name..' bindings. Bars unchanged; use /fs setup and /fs form after changing package.')
+ A.say('Applied '..FeralSetupLayout.name..' bindings. Use /fs setup to populate the bars.')
 end
 local function saveAndReload()
  if not A.guard() or not apiReady() then return end
@@ -479,8 +486,9 @@ local function saveAndReload()
 end
 local function status()
  local d=db();local form=currentForm() or 'unknown';local slots=getSlots('ActionButton','MainActionBar')
- A.say('v3.9.3. Form: '..form..'; current main slots: '..(slots and (slots[1]..'-'..slots[12]) or 'unreadable'))
+ A.say('v3.10.0. Form: '..form..'; current main slots: '..(slots and (slots[1]..'-'..slots[12]) or 'unreadable'))
  local pages={};for k,v in pairs(d.pages) do pages[#pages+1]=k..' '..v[1]..'-'..v[12] end
+ if FeralSetupLayout.mage then A.say('Frost Mage QE. Repeat /fs setup after training.') else
  A.say('Fixed package: '..FeralSetupLayout.name..'. Faerie Fire: Shift+W or Z; Shift+Z: focus.')
  local get=(C_CVar and C_CVar.GetCVar) or GetCVar
  if get then
@@ -488,11 +496,12 @@ local function status()
  end
  local cfg=A.config()
  A.say('Learned now: Ravage '..tostring(cfg.hasRavage)..', Pounce '..tostring(cfg.hasPounce)..'. /fs update refreshes stealth fallbacks after training.')
+ end
  A.say('Recorded pages: '..(#pages>0 and table.concat(pages,', ') or 'none'))
  A.say('Saved layout: '..(d.saved and 'yes' or 'no')..'; pre-setup backup: '..(d.before and 'yes' or 'no')..'; talent group '..groupKey())
  local ac,ch=GetNumMacros()
  A.say('Macros: General '..ac..'/'..tostring(MAX_ACCOUNT_MACROS or 120)..'; Character '..ch..'/'..tostring(MAX_CHARACTER_MACROS or 18)..'. New macros use General.')
- A.say('setup/install/update replace same-name guide macros. form places the current page and verifies package bindings.')
+ A.say('setup/install/update replace same-name guide macros.')
  A.say('Only explicit commands change the layout. Nothing is auto-restored on login.')
 end
 local function leftKey(k)
@@ -510,6 +519,9 @@ SLASH_FERALSETUP1='/feralsetup'
 SLASH_FERALSETUP2='/fs'
 SlashCmdList.FERALSETUP=function(msg)
  local cmd,rest=(msg or ''):match('^%s*(%S*)%s*(.-)%s*$');cmd=cmd:lower()
+ if FeralSetupLayout.mage and (cmd=='leftkey' or cmd=='guide' or cmd=='form') then
+  A.say('Druid command. For Mage use /fs setup on page 1.');return
+ end
  if cmd=='a' or cmd=='b' or cmd=='setupa' or cmd=='setupb' or ((cmd=='setup' or cmd=='bindings') and rest~='') then
   A.say('This package is '..FeralSetupLayout.edition..' only. Layout switching was removed. Use /fs setup without a layout argument.')
  elseif cmd=='setup' then applySetup()
@@ -520,7 +532,7 @@ SlashCmdList.FERALSETUP=function(msg)
    if A.macros(true) then
     local settingsOK=setupTargetingSettings()
     local bindingsOK=installBindings()
-    if settingsOK and bindingsOK then A.say('Explicit mouseover macros installed; heals need a friendly target or Cmd/Alt in form; native mouseover off; self/focus retained. No forced spell-form cancellation. Bars unchanged. /fs save after checking.') end
+    if settingsOK and bindingsOK then A.say(FeralSetupLayout.mage and 'Mage targeting and bindings installed. Bars unchanged.' or 'Explicit mouseover macros installed; heals need a friendly target or Cmd/Alt in form; native mouseover off; self/focus retained. No forced spell-form cancellation. Bars unchanged. /fs save after checking.') end
    end
   end
  elseif cmd=='bindings' then
@@ -536,6 +548,7 @@ SlashCmdList.FERALSETUP=function(msg)
   if A.guard() and A.macros(true) then A.say('Guide macros installed/replaced. /feralsetup setup also places bars and bindings.') end
  else
   A.say('Fixed package: '..FeralSetupLayout.name..'. No in-game layout switch.')
+  if FeralSetupLayout.mage then A.say('Page 1: /fs setup after training. /fs items, /fs status, /fs save, /fs restore, /fs undo.');return end
   A.say('/fs setup: full install, start humanoid. /fs form: fill each animal page once.')
   A.say('/fs targeting: install explicit mouseover macros/settings/bindings; keep bars.')
   A.say('/feralsetup bindings: apply keybindings only; leave bars unchanged.')

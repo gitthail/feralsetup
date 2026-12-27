@@ -1,5 +1,40 @@
-FERAL SETUP 3.9.3 — FIXED QE VERSION
+FERAL SETUP 3.10.0 — FIXED QE VERSION
 
+FROST MAGE QE
+Restart WoW, log into your Mage and run /fs setup out of combat on page 1.
+Repeat after training or changing talents. /fs undo restores your original bars
+and keys. Setup replaces eight same-name FS macros and sets explicit targeting.
+Unlearned native spells leave empty slots. Macros can appear before training.
+
+Q / E         Frostbolt / Ice Lance. Each uses Fireball until learned.
+Shift+Q / E   Fire Blast / Cone of Cold (hold Shift for both)
+R / Shift+R   Blizzard / Arcane Explosion
+1 or T        Frost Nova
+2 / X         Counterspell / Polymorph, hostile mouseover then target
+Shift+2 / X   Hold Shift for focus only on either key
+B / J         Blink / Ice Barrier
+Alt+1 / Alt+2 Ice Block / Cold Snap
+3 or Alt+X    PvP trinket in top slot (13)
+Alt+R         Evocation
+C / 8         Remove Lesser Curse / Arcane Intellect, friendly hover, target,
+              then self. Alt forces self.
+9             Ice Armor or Frost Armor
+Shift+Space   Set focus. Alt+Shift+Space clears it.
+Alt+Z / Alt+B Healing potion / Healthstone
+P / [ / ]     Bandage / food / drink
+L / backslash Mana potion / mount. Check preserved items with /fs items.
+Shift+D       Toggle damage meter. Cmd mirrors Alt on Mac.
+
+REVIEW AFTER PLAYING
+- Frost assumed. Try swapping E and Shift+Q if Fire Blast gets more use.
+- B puts Blink on the Prowl key. Try 1 for Blink if T alone covers Nova.
+- R favors ranged pulls. Swap with Shift+R if you mostly fight close up.
+- Blink and Ice Block interrupt your cast even when unavailable. Counterspell
+  interrupts with a valid hostile unit. Review this and mouseover priority in PvP.
+- Keep 3 for the trinket and Alt+R for mana, or revisit for PvE.
+- Review armor preference, mana gems, Slow Fall and conjuring later.
+
+DRUID QE
 This package contains only the QE key map. No in-game layout switch.
 Cat Q = Claw, E = Rake; Shift+Q = Bite, Shift+E = Rip.
 Bear Q = Maul, E = Swipe; Shift+Q = Primal Bite, Shift+E = Lacerate.
@@ -79,5 +114,5 @@ An old saved A/B preference cannot change this package's installation.
 No automatic layout restoration, spell execution or combat decision scripts.
 34 templates, new entries in General Macros. Same-name definitions replaced;
 unrelated macros preserved. Nothing auto-installs just from copying files.
-Mage/Rogue remain guide-only proposals. See Guide.html and Leveling.html.
+Rogue remains a guide proposal.
 See OFFLINE_TESTS.txt for checks and live-client limits.

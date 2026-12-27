@@ -1,11 +1,12 @@
 ## Interface: 16001
 ## Title: Feral Setup - QE
 ## Notes: Explicit macro, binding and action-bar setup, with local snapshot recovery.
-## Version: 3.9.3
+## Version: 3.10.0
 ## SavedVariables: FeralSetupDB
 ## SavedVariablesPerCharacter: FeralSetupCharDB
 Data.lua
 Layout.lua
+Mage.lua
 Installer.lua
 Recovery.lua
 Leveling.lua
